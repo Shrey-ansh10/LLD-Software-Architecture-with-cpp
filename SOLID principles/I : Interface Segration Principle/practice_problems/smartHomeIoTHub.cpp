@@ -73,11 +73,13 @@ public:
     SmartBulb() : isOn(false) {};
 
     void turnOn() override {
+        if(isOn) printf("Bulb already on.\n"); return; 
         isOn = true;
         cout << "[SmartBulb] Turned ON\n";
     }
 
     void turnOff() override {
+        if(!isOn) printf("Bulb already off.\n"); return;
         isOn = false;
         cout << "[SmartBulb] Turned OFF\n";
     }
@@ -92,16 +94,19 @@ public:
     SmartThermostat() : temperature(22), isOn(false) {};
 
     void turnOn() override {
+        if(isOn) printf("Device already on.\n"); return;
         isOn = true;
         cout << "[SmartThermostat] Turned ON\n";
     }
 
     void turnOff() override {
+        if(!isOn) printf("Device already off.\n"); return;
         isOn = false;
         cout << "[SmartThermostat] Turned OFF\n";
     }
 
     void setTemperature(double celcius) override {
+        if(!isOn) printf("Decive is already off!\n"); return;
         temperature = celcius;
         cout << "[SmartThermostat] Temperature set to " << temperature << "°C\n";
     }
@@ -115,16 +120,19 @@ public:
     SmartSpeaker() : volume(5), maxVolume(15), isOn(false) {};
 
     void turnOn() override {
+        if(isOn) printf("Speaker already on.\n"); return;
         isOn = true;
         cout << "[SmartSpeaker] Turned ON\n";
     }
 
     void turnOff() override {
+        if(!isOn) printf("Speaker already off.\n"); return;
         isOn = false;
         cout << "[SmartSpeaker] Turned OFF\n";
     }
 
     void playMusic(const string& trackName) override {
+        if(!isOn) printf("Speaker if OFF!\n"); return;
         cout << "[SmartSpeaker] Playing track: " << trackName << "\n";
     }
 };
@@ -138,21 +146,25 @@ public:
     SmartDoorLock() : isOn(false), isLock(false) {};
 
     void turnOn() override {
+        if(isOn) printf("Door already on.\n"); return;
         isOn = true;
         cout << "[SmartDoorLock] Turned ON\n";
     }
 
     void turnOff() override {
+        if(!isOn) printf("Door already off.\n"); return;
         isOn = false;
         cout << "[SmartDoorLock] Turned OFF\n";
     }
     
     void lock() override{
+        if(isLock) printf("Door already Lock.\n"); return;
         isLock = true;
         cout << "[SmartDoorLock] Door LOCKED\n";
     }
 
     void unlock() override {
+        if(!isLock) printf("Door already unlocked.\n");return;
         isLock = false;
         cout << "[SmartDoorLock] Door UNLOCKED\n";
     }
